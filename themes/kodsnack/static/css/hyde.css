@@ -209,11 +209,6 @@ html {
     text-shadow: white 0px 0px 5px;
 }
 
-.episode-cover {
-    --fade: 4rem;
-    position: relative;
-    z-index: -1;
-}
 .episode-cover a {
     display: block;
 }
@@ -222,57 +217,7 @@ html {
     width: 100%;
     margin: 0;
     border-radius: 0;
-}
-
-/* Left/right: the image's edge column, repeated out to the page edges. */
-.episode-cover::before,
-.episode-cover::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 100vw;
-    background: var(--cover) no-repeat;
-    background-size: 100000% 100%;
-}
-.episode-cover::before {
-    right: 100%;
-    background-position: left;
-}
-.episode-cover::after {
-    left: 100%;
-    background-position: right;
-}
-
-/* Top/bottom: the image's edge colour, full-width, fading into the page.
-   Two background layers — the sampled edge colour, and a CSS gradient to white
-   on top of it. The cover layer is squashed to 1px wide (`1px 100000%`, then
-   repeated), so it becomes the edge row's *horizontal average* — a flat tone.
-   For a flat-background cover that's simply the background colour; for a full
-   illustration (whose edge row may cross posts, outlines, etc.) it avoids
-   dragging those features down as vertical bars.*/
-.episode-cover a::before,
-.episode-cover a::after {
-    content: "";
-    position: absolute;
-    left: -100vw;
-    right: -100vw;
-    height: var(--fade);
-    background-repeat: no-repeat, repeat;
-    background-size:
-        100% 100%,
-        1px 100000%; /* gradient fills; cover → edge row, averaged flat */
-}
-.episode-cover a::before {
-    bottom: 100%;
-    background-image: linear-gradient(to top, transparent, #fff), var(--cover);
-    background-position: top;
-}
-.episode-cover a::after {
-    top: 100%;
-    background-image:
-        linear-gradient(to bottom, transparent, #fff), var(--cover);
-    background-position: bottom;
+    padding-bottom: 16px;
 }
 
 /*
